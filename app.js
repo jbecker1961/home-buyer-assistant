@@ -4,7 +4,7 @@ import { LEARN } from './learn.js';
 
 // The workspace the plain address opens once shared saving is set up (see README). A ?w=<key> link
 // opens another workspace instead.
-const DEFAULT_WORKSPACE = null;
+const DEFAULT_WORKSPACE = 'kt7y4ct9redi94vw2natr4dxnf8e';
 
 // ─── Helpers ─────────────────────────────────────────────────────────
 const $app = document.getElementById('app');
