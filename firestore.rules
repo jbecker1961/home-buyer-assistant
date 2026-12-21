@@ -1,0 +1,26 @@
+rules_version = '2';
+
+// Each workspace lives under workspaces/<key>. The key is a long random string, and each workspace
+// has its own sign-in account, <key>@workspaces.example.com, whose password is the workspace
+// password. Only a device signed in to that account can read or write the workspace, so someone
+// who knows the key but not the password sees nothing. Nobody can list the workspaces.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInTo(ws) {
+      return request.auth != null
+        && request.auth.token.email == ws + '@workspaces.example.com';
+    }
+    function validColl(coll) {
+      return coll in ['meta', 'people', 'houses', 'plans'];
+    }
+    function smallDoc() {
+      return request.resource.data.size() <= 40;
+    }
+
+    match /workspaces/{ws}/{coll}/{doc} {
+      allow get, list: if signedInTo(ws) && validColl(coll);
+      allow create, update: if signedInTo(ws) && validColl(coll) && smallDoc();
+      allow delete: if signedInTo(ws) && validColl(coll);
+    }
+  }
+}
